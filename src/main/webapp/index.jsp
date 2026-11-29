@@ -16,7 +16,7 @@
   <title><c:out value="${album.title}"/></title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body <c:if test="${wall}">data-wall="true"</c:if>>
 
 <%-- The cover is printed ONCE here as a CSS variable (--cover).
      The record label and the album card both use var(--cover) in style.css.
@@ -108,6 +108,11 @@
     <div id="lrc-${t.id}"><c:out value="${t.lyricsLrc}"/></div>
   </c:forEach>
 </div>
+<c:if test="${wall}">
+  <div id="wallStart" class="wall-start">
+    <button type="button" id="wallStartBtn">Start wall</button>
+  </div>
+</c:if>
 <audio id="player"></audio>
 <script src="js/script.js"></script>
 </body>

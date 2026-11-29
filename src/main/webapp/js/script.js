@@ -320,3 +320,24 @@ if (notesToggle && notesPanel) {
         if (e.key === "Escape") setNotes(false);
     });
 }
+
+// ---------- 14. Wall mode ----------
+const isWall = document.body.dataset.wall === "true";
+const wallStart = document.getElementById("wallStart");
+const wallStartBtn = document.getElementById("wallStartBtn");
+
+if (isWall && wallStartBtn) {
+    wallStartBtn.addEventListener("click", () => {
+        // TODO 1: hide the overlay (add the "hidden" class)
+        if (wallStart) {
+            wallStart.classList.add("hidden");
+        }
+        // TODO 2: start audio.play() once, so Chrome allows sound later
+        if (typeof audio !== "undefined" && audio) {
+            audio.play().catch((err) => {
+                console.warn("Audio unlock failed:", err);
+            });
+        }
+        // TODO 3: start the poll loop here (step 5, not yet)
+    });
+}

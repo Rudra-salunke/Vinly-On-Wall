@@ -577,6 +577,35 @@ body {
     box-shadow: var(--bevel-light), var(--bevel-dark), var(--glow-highlight);
     text-shadow: var(--text-engrave);
 }
+.wall-start {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.wall-start.hidden {
+    display: none;
+}
+
+#wallStartBtn {
+    min-height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--grad-brass);
+    box-shadow: var(--shadow-button);
+    color: var(--bg);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: transform 0.08s, filter 0.15s;
+}
 
 /* ---------- 5. Phone layout: KEEP AT THE VERY END ---------- */
 @media (max-width: 700px) {
