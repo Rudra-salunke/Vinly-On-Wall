@@ -326,18 +326,59 @@ const isWall = document.body.dataset.wall === "true";
 const wallStart = document.getElementById("wallStart");
 const wallStartBtn = document.getElementById("wallStartBtn");
 
-if (isWall && wallStartBtn) {
-    wallStartBtn.addEventListener("click", () => {
-        // TODO 1: hide the overlay (add the "hidden" class)
-        if (wallStart) {
-            wallStart.classList.add("hidden");
-        }
-        // TODO 2: start audio.play() once, so Chrome allows sound later
-        if (typeof audio !== "undefined" && audio) {
-            audio.play().catch((err) => {
-                console.warn("Audio unlock failed:", err);
-            });
-        }
-        // TODO 3: start the poll loop here (step 5, not yet)
-    });
+const POLL_MS = 1500;
+let polling = false;
+let navigating = false;
+
+function hideOverlay() {
+    if (wallStart) wallStart.classList.add("hidden");
+}
+
+function pollWall() {
+    if (navigating) return;
+
+    fetch("wall/poll?token=" + encodeURIComponent(token), { cache: "no-store" })
+        .then(r => {
+            if (!r.ok) throw new Error("poll failed");
+            return r.json();
+        })
+        .then(data => {
+            if (!data || data.token === null) return;
+
+            if (data.token === token) {
+                audio.play().catch(() => {});
+            } else {
+                navigating = true;
+                location.href = "wall?token=" + encodeURIComponent(data.token) + "&go=1";
+            }
+        })
+        .catch(() => {})
+        .finally(() => {
+            if (!navigating) setTimeout(pollWall, POLL_MS);
+        });
+}
+
+function startWall() {
+    if (polling) return;
+    polling = true;
+    pollWall();
+}
+
+if (isWall) {
+    if (wallStartBtn) {
+        wallStartBtn.addEventListener("click", () => {
+            hideOverlay();
+            audio.play().catch(() => {});
+            startWall();
+        });
+    }
+    const params = new URLSearchParams(location.search);
+    if (params.get("go") === "1") {
+        audio.play()
+            .then(() => {
+                hideOverlay();
+                startWall();
+            })
+            .catch(() => {});
+    }
 }
