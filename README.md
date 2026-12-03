@@ -2,7 +2,8 @@
 
 A QR code on a poster opens a vinyl-style web player: spinning record, tonearm, album art, tracklist, seek bar, synced lyrics and liner notes. Audio and cover art are stored in MySQL and streamed by a Java servlet. Built as a wall-decoration project for the home network.
 
-![Player screenshot](docs/screenshot.png)
+![Player screenshot](docs/Screenshot.png)
+![Player blueprint](docs/blueprint.png)
 
 ## Features
 
