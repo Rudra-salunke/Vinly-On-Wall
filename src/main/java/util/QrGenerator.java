@@ -21,7 +21,7 @@ public class QrGenerator {
 
     // ===== EDIT THESE =====
     // The laptop's fixed IP (DHCP reservation). No trailing slash.
-    private static final String BASE_URL   = "http://10.239.221.125:8080/vinly-on-wall";
+    private static final String BASE_URL   = "http://<laptop-ip>:8080/vinly-on-wall";
     // Outside the project, so the images (which contain tokens) never reach Git.
     private static final String OUT_FOLDER = "C:\\vinyl-media\\qr";
     private static final int    SIZE_PX    = 1000;
