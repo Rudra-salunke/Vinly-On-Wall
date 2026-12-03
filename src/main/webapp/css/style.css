@@ -555,13 +555,15 @@ body {
     cursor: pointer;
     transition: filter 0.15s;
 }
-.dur{
-    color: var(--text-dim);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.85rem;
+#tracklist li .dur {
+    order: 2;
+    margin-left: auto;
     flex-shrink: 0;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-dim);
 }
-#tracklist li.active .dur{
+#tracklist li.active .dur {
     color: var(--text);
 }
 .cols-1 { column-count: 1; }

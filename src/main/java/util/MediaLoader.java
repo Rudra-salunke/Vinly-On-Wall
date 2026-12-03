@@ -15,11 +15,11 @@ import org.jaudiotagger.audio.AudioFile;
 public class MediaLoader {
 
     // ----- EDIT THESE -----
-    private static final String MEDIA_FOLDER = "C:\\vinyl-media\\animals";
-    private static final int    ALBUM_ID     = 1;
-    private static final String ALBUM_TITLE  = "Animals";
-    private static final String ALBUM_ARTIST = "Pink Floyd";
-    private static final int    ALBUM_YEAR   = 1977;
+    private static final String MEDIA_FOLDER = "C:\\vinyl-media\\Greatest Hits";
+    private static final int    ALBUM_ID     = 20;
+    private static final String ALBUM_TITLE  = "Greatest Hits";
+    private static final String ALBUM_ARTIST = "The Cure";
+    private static final int    ALBUM_YEAR   = 2001;
     private static final java.util.logging.Logger TAG_LOGGER =
             java.util.logging.Logger.getLogger("org.jaudiotagger");
 
